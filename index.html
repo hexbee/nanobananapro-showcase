@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nano Banana Pro Showcase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">Nano Banana <span>Pro</span></div>
+        <p class="subtitle">AI Generated Masterpieces</p>
+    </header>
+
+    <main class="gallery-container">
+        <div class="waterfall" id="gallery">
+            <!-- Images will be injected here or hardcoded -->
+            <!-- Images will be loaded dynamically -->
+        </div>
+    </main>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <img src="" alt="" id="lightbox-img">
+            <button class="close-btn" id="close-btn">&times;</button>
+            <div class="lightbox-info">
+                <h2 id="lightbox-title">Title</h2>
+            </div>
+        </div>
+        <div class="lightbox-backdrop" id="backdrop"></div>
+    </div>
+
+    <!-- Upload Floating Action Button -->
+    <button class="fab" id="fab-add" aria-label="Upload Masterpiece">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+        </svg>
+    </button>
+
+    <!-- Upload Modal -->
+    <div class="modal" id="upload-modal">
+        <div class="modal-backdrop" id="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Upload Masterpiece</h2>
+                <button class="close-modal" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="upload-zone" id="drop-zone">
+                    <input type="file" id="file-input" accept="image/*" hidden>
+                    <div class="upload-placeholder" id="upload-placeholder">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" />
+                        </svg>
+                        <p>Drag & drop or click to browse</p>
+                    </div>
+                    <img id="image-preview" class="hidden" alt="Preview">
+                    <button class="remove-img-btn hidden" id="remove-img-btn">&times;</button>
+                </div>
+
+                <div class="input-group">
+                    <label for="alt-text">Description (Alt Text)</label>
+                    <input type="text" id="alt-text" placeholder="Describe this masterpiece..." autocomplete="off">
+                </div>
+
+                <button class="submit-btn" id="submit-upload" disabled>
+                    <span>Add to Gallery</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
